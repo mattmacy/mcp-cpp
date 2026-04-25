@@ -40,13 +40,21 @@ impl ProjectScanner {
         Self { provider_registry }
     }
 
-    /// Create a scanner with default providers (CMake and Meson)
+    /// Create a scanner with default providers (CMake, Meson, and the
+    /// raw-`compile_commands.json` fallback).
+    ///
+    /// The raw-compile-commands provider is registered last so that any
+    /// directory carrying real CMake or Meson metadata still resolves through
+    /// the dedicated provider; the fallback only matches when neither build
+    /// system is present but a `compile_commands.json` file exists (for
+    /// example UnrealBuildTool's `-mode=GenerateClangDatabase` output).
     pub fn with_default_providers() -> Self {
-        use crate::project::{CmakeProvider, MesonProvider};
+        use crate::project::{CmakeProvider, MesonProvider, RawCompileCommandsProvider};
 
         let registry = ProjectProviderRegistry::new()
             .with_provider(Box::new(CmakeProvider::new()))
-            .with_provider(Box::new(MesonProvider::new()));
+            .with_provider(Box::new(MesonProvider::new()))
+            .with_provider(Box::new(RawCompileCommandsProvider::new()));
 
         Self::new(registry)
     }

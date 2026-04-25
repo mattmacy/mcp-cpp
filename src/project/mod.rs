@@ -12,6 +12,7 @@ pub mod error;
 pub mod index;
 pub mod meson_provider;
 pub mod provider;
+pub mod raw_compile_commands_provider;
 pub mod scanner;
 pub mod workspace;
 pub mod workspace_session;
@@ -29,6 +30,8 @@ pub use error::ProjectError;
 pub use meson_provider::MesonProvider;
 
 pub use provider::{ProjectComponentProvider, ProjectProviderRegistry};
+
+pub use raw_compile_commands_provider::RawCompileCommandsProvider;
 
 pub use scanner::ProjectScanner;
 
